@@ -1,5 +1,33 @@
 [
     {
+        "id": 774,
+        "title": "Sea Power Act of 2080",
+        "date": "2026-11-30",
+        "proposer": "lubangiv (ID: 1363223655596691789)",
+        "doc_link": "https://docs.google.com/document/d/1a-PWK0FCZPvEZbROiCU1v4WazwHWDwHxHvna0oQshPg",
+        "main_goal": "Sea Power Act of 2080",
+        "votes_yay": null,
+        "votes_nay": null,
+        "votes_abstain": null,
+        "votes_absent": null,
+        "category": "Misc.",
+        "status": null
+    },
+    {
+        "id": 773,
+        "title": "Adopt the Grand Nuclear Deal Act",
+        "date": "2026-11-30",
+        "proposer": "_sedan_ (ID: 856577256561573898)",
+        "doc_link": "https://docs.google.com/document/d/1hz9nXsNfmXjjp_76Y6ghCMCgXIUICs9JTbjraYxVdKE",
+        "main_goal": "Adopt the Grand Nuclear Deal Act",
+        "votes_yay": null,
+        "votes_nay": null,
+        "votes_abstain": null,
+        "votes_absent": null,
+        "category": "Misc.",
+        "status": null
+    },
+    {
         "id": 772,
         "title": "Coastal guard expansion",
         "date": "2026-11-30",
