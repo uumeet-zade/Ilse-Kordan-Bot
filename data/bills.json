@@ -1,5 +1,19 @@
 [
     {
+        "id": 777,
+        "title": "Fair Access, Infrastructure and Regulation Act 2079",
+        "date": "2026-11-30",
+        "proposer": "umeet (ID: 853004086286745640)",
+        "doc_link": "https://docs.google.com/document/d/1fAg-ysS-k-gQrrfo0tCL8g0uHVLvYSZdVAAk0MI_b4I",
+        "main_goal": "Fair Access, Infrastructure and Regulation Act 2079",
+        "votes_yay": null,
+        "votes_nay": null,
+        "votes_abstain": null,
+        "votes_absent": null,
+        "category": "Misc.",
+        "status": null
+    },
+    {
         "id": 776,
         "title": "remove section 6 after 6.2",
         "date": "2026-11-30",
