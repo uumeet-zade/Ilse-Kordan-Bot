@@ -1,5 +1,33 @@
 [
     {
+        "id": 776,
+        "title": "remove section 6 after 6.2",
+        "date": "2026-11-30",
+        "proposer": "lubangiv (ID: 1363223655596691789)",
+        "doc_link": null,
+        "main_goal": "remove section 6 after 6.2",
+        "votes_yay": null,
+        "votes_nay": null,
+        "votes_abstain": null,
+        "votes_absent": null,
+        "category": "Misc.",
+        "status": null
+    },
+    {
+        "id": 775,
+        "title": "Adopt the Amended Grand Nuclear Deal Act by Walter Black and Elodie Vasmer.",
+        "date": "2026-11-30",
+        "proposer": "_sedan_ (ID: 856577256561573898)",
+        "doc_link": "https://docs.google.com/document/d/1EAixAJcIlHkdr5rGGafTigjZV6rTXJI0y1NsxuxcBws",
+        "main_goal": "Adopt the Amended Grand Nuclear Deal Act by Walter Black and Elodie Vasmer.",
+        "votes_yay": null,
+        "votes_nay": null,
+        "votes_abstain": null,
+        "votes_absent": null,
+        "category": "Misc.",
+        "status": null
+    },
+    {
         "id": 774,
         "title": "Sea Power Act of 2080",
         "date": "2026-11-30",
