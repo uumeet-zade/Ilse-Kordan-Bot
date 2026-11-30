@@ -1,5 +1,19 @@
 [
     {
+        "id": 772,
+        "title": "Coastal guard expansion",
+        "date": "2026-11-30",
+        "proposer": "lubangiv (ID: 1363223655596691789)",
+        "doc_link": "https://docs.google.com/document/d/1mmbLPO6sT2NR7ApkBJlfjQfFY85nby0zbyxsJPD9-a0",
+        "main_goal": "Coastal guard expansion",
+        "votes_yay": null,
+        "votes_nay": null,
+        "votes_abstain": null,
+        "votes_absent": null,
+        "category": "Misc.",
+        "status": null
+    },
+    {
         "id": 771,
         "title": "Budget",
         "date": "2026-11-28",
