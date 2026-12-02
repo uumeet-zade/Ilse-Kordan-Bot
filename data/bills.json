@@ -5,12 +5,12 @@
         "date": "2026-11-30",
         "proposer": "umeet (ID: 853004086286745640)",
         "doc_link": "https://docs.google.com/document/d/1fAg-ysS-k-gQrrfo0tCL8g0uHVLvYSZdVAAk0MI_b4I",
-        "main_goal": "Fair Access, Infrastructure and Regulation Act 2079",
+        "main_goal": "To safeguard public ownership of core transport and water infrastructure, establish a public-value framework for acquiring existing private assets, create a public landlord model for ports and airports, guarantee open access and fair competition in network markets, replace ministry licensing with an independent regulator, and protect critical infrastructure from national security risks.",
         "votes_yay": 13,
         "votes_nay": 12,
         "votes_abstain": 1,
         "votes_absent": 9,
-        "category": "Misc.",
+        "category": "Infrastructure",
         "status": null
     },
     {
@@ -19,12 +19,12 @@
         "date": "2026-11-30",
         "proposer": "lubangiv (ID: 1363223655596691789)",
         "doc_link": null,
-        "main_goal": "remove section 6 after 6.2",
+        "main_goal": "The bill seeks to strike the remainder of Section 6 following subsection 6.2, thereby deleting the provisions that come after that point.",
         "votes_yay": 13,
         "votes_nay": 6,
         "votes_abstain": 0,
         "votes_absent": 16,
-        "category": "Misc.",
+        "category": "Government & Nominations",
         "status": null
     },
     {
@@ -33,12 +33,12 @@
         "date": "2026-11-30",
         "proposer": "_sedan_ (ID: 856577256561573898)",
         "doc_link": "https://docs.google.com/document/d/1EAixAJcIlHkdr5rGGafTigjZV6rTXJI0y1NsxuxcBws",
-        "main_goal": "Adopt the Amended Grand Nuclear Deal Act by Walter Black and Elodie Vasmer.",
+        "main_goal": "To demonopolize Caprica's nuclear power generation and uranium industries while establishing an independent Caprican Nuclear Power Commission to license and regulate construction, operation, and transportation through safety standards and a two-tier approval process, with a transitional year for existing state enterprises and optional regional confirmation commissions.",
         "votes_yay": 10,
         "votes_nay": 8,
         "votes_abstain": 1,
         "votes_absent": 16,
-        "category": "Misc.",
+        "category": "Economy",
         "status": null
     },
     {
@@ -47,12 +47,12 @@
         "date": "2026-11-30",
         "proposer": "lubangiv (ID: 1363223655596691789)",
         "doc_link": "https://docs.google.com/document/d/1a-PWK0FCZPvEZbROiCU1v4WazwHWDwHxHvna0oQshPg",
-        "main_goal": "Sea Power Act of 2080",
+        "main_goal": "Expand Caprica's naval and coast guard shipbuilding capacity through grants to private yards and a new public yard, establish a national shipbuilding academy and a naval college, and fund additional submarines and a destroyer.",
         "votes_yay": 23,
         "votes_nay": 0,
         "votes_abstain": 0,
         "votes_absent": 12,
-        "category": "Misc.",
+        "category": "Economy",
         "status": null
     },
     {
@@ -61,12 +61,12 @@
         "date": "2026-11-30",
         "proposer": "_sedan_ (ID: 856577256561573898)",
         "doc_link": "https://docs.google.com/document/d/1hz9nXsNfmXjjp_76Y6ghCMCgXIUICs9JTbjraYxVdKE",
-        "main_goal": "Adopt the Grand Nuclear Deal Act",
+        "main_goal": "To demonopolize nuclear power generation, uranium transportation, and mining, and establish an independent Caprican Nuclear Power Commission to set safety standards and license all nuclear projects through a two-stage approval process.",
         "votes_yay": 13,
         "votes_nay": 12,
         "votes_abstain": 0,
         "votes_absent": 10,
-        "category": "Misc.",
+        "category": "Economy",
         "status": null
     },
     {
@@ -75,12 +75,12 @@
         "date": "2026-11-30",
         "proposer": "lubangiv (ID: 1363223655596691789)",
         "doc_link": "https://docs.google.com/document/d/1mmbLPO6sT2NR7ApkBJlfjQfFY85nby0zbyxsJPD9-a0",
-        "main_goal": "Coastal guard expansion",
+        "main_goal": "To expand the Caprican Coast Guard fleet and personnel, and to establish a cost-sharing program with coastal Regions for National Guard patrol and rescue boats under Coast Guard coordination.",
         "votes_yay": 24,
         "votes_nay": 1,
         "votes_abstain": 0,
         "votes_absent": 10,
-        "category": "Misc.",
+        "category": "Security & Justice",
         "status": null
     },
     {
@@ -89,12 +89,12 @@
         "date": "2026-11-28",
         "proposer": "lubangiv (ID: 1363223655596691789)",
         "doc_link": null,
-        "main_goal": "Budget",
+        "main_goal": "To establish the national budget, allocating government revenues and expenditures across public programs and obligations.",
         "votes_yay": 18,
         "votes_nay": 7,
         "votes_abstain": 1,
         "votes_absent": 9,
-        "category": "Misc.",
+        "category": "Economy",
         "status": null
     },
     {
@@ -103,12 +103,12 @@
         "date": "2026-11-28",
         "proposer": "07storm (ID: 792336271191441429)",
         "doc_link": "https://docs.google.com/document/d/1dhd285ihCNNimIxzgBE-Sb8B5XdTYGnhKRiz6L2heYU",
-        "main_goal": "PACE Act",
+        "main_goal": "To establish the High Court of Pittston as an independent regional judicial body with a structured appointment process, term limits, and removal procedures, while ensuring its subordination to the Supreme Court of Caprica.",
         "votes_yay": 18,
         "votes_nay": 4,
         "votes_abstain": 2,
         "votes_absent": 11,
-        "category": "Misc.",
+        "category": "Government & Nominations",
         "status": null
     },
     {
@@ -117,12 +117,12 @@
         "date": "2026-11-28",
         "proposer": "lubangiv (ID: 1363223655596691789)",
         "doc_link": "https://docs.google.com/document/d/1WtS1y1BonAbeq91Z5y6YTL2146064zVwjpMYU0tnrqI",
-        "main_goal": "CARPA",
+        "main_goal": "To establish the Caprican Advanced Research Projects Agency (CARPA), funded from the military budget, to conduct high-risk, high-reward research and development aimed at enhancing national security and strategic technological sectors.",
         "votes_yay": 24,
         "votes_nay": 0,
         "votes_abstain": 0,
         "votes_absent": 11,
-        "category": "Misc.",
+        "category": "Economy",
         "status": null
     },
     {
@@ -131,12 +131,12 @@
         "date": "2026-11-25",
         "proposer": "umeet (ID: 853004086286745640)",
         "doc_link": "https://docs.google.com/document/d/1ejOx7lAE_8qff-mB9asTW4bDquoJ9F5d6vEjLcTCJzI",
-        "main_goal": "Amendment to the LOCAL Act",
+        "main_goal": "Establish a cooperative federal framework devolving certain taxes (land, local infrastructure, resource extraction) to Regions while creating a Regional Equalization Fund financed by a VAT share to reduce fiscal disparities between regions.",
         "votes_yay": 22,
         "votes_nay": 2,
         "votes_abstain": 0,
         "votes_absent": 11,
-        "category": "Misc.",
+        "category": "Economy",
         "status": null
     },
     {
@@ -145,12 +145,12 @@
         "date": "2026-11-25",
         "proposer": "lubangiv (ID: 1363223655596691789)",
         "doc_link": "https://docs.google.com/document/d/1Xa6SuAsgQ_PBUCCDCUDjW9y1e0v9fIS6MrL2Ss_8aO0",
-        "main_goal": "Local",
+        "main_goal": "Establish a cooperative federal framework devolving taxes of local importance (land, resources, local licensing) to the Regions with full revenue retention, while sharing VAT revenue through a Regional Equalization Fund based on measured Tax Capacity.",
         "votes_yay": 20,
         "votes_nay": 7,
         "votes_abstain": 0,
         "votes_absent": 8,
-        "category": "Misc.",
+        "category": "Economy",
         "status": null
     },
     {
@@ -159,12 +159,12 @@
         "date": "2026-11-22",
         "proposer": "lubangiv (ID: 1363223655596691789)",
         "doc_link": "https://docs.google.com/document/d/1pseqrdoATRE5znMVk-zccSPqDZhmGhCtEasuvYk0lrc",
-        "main_goal": "OPEN Act",
+        "main_goal": "To establish a comprehensive labor rights framework that guarantees collective bargaining, portable social protections, equal pay and non-discrimination, a fair minimum wage, and stronger enforcement against wage theft and harassment.",
         "votes_yay": 19,
         "votes_nay": 6,
         "votes_abstain": 3,
         "votes_absent": 7,
-        "category": "Misc.",
+        "category": "Social Policy",
         "status": null
     },
     {
@@ -173,12 +173,12 @@
         "date": "2026-11-22",
         "proposer": "hansitodlv (ID: 768995999288393728)",
         "doc_link": "https://docs.google.com/document/d/1MaEfp08sSpFpTM1Dx-_U8_m3hCpLlrPiFc0kgbFC1z4",
-        "main_goal": "Amendment to the Build, Baby, Build Act 2078",
+        "main_goal": "To amend the Build, Baby, Build Act 2078 by allowing developers to exclude certain public utility connection delays from statutory development timelines, and to shield regional and municipal authorities from civil liability for ordinary administrative delays.",
         "votes_yay": 10,
         "votes_nay": 11,
         "votes_abstain": 6,
         "votes_absent": 8,
-        "category": "Misc.",
+        "category": "Economy",
         "status": null
     },
     {
@@ -187,12 +187,12 @@
         "date": "2026-11-22",
         "proposer": "umeet (ID: 853004086286745640)",
         "doc_link": "https://docs.google.com/document/d/1-TosO4xreIW5KW4RgfkXIfy9ECZ_-7tOQydqKTnajv0",
-        "main_goal": "Build, Baby, Build Act 2078",
+        "main_goal": "To increase housing supply by establishing national minimum building rights, imposing fast permit decisions, discouraging vacant land holding, and holding developers liable for structural defects.",
         "votes_yay": 28,
         "votes_nay": 3,
         "votes_abstain": 1,
         "votes_absent": 3,
-        "category": "Misc.",
+        "category": "Economy",
         "status": null
     },
     {
@@ -201,12 +201,12 @@
         "date": "2026-11-22",
         "proposer": "eruween (ID: 842809293258752000)",
         "doc_link": "https://docs.google.com/document/d/1n54PVaq7f_mZIv0HH-NTrmRwLsZctNl5MjqfjRmnkpY",
-        "main_goal": "Amendment of the PCIC Act 2077",
+        "main_goal": "To decentralize the PCIC Act by removing federal oversight over regional public-private partnerships and granting regional governments full autonomy to initiate, approve, and manage their own infrastructure concessions.",
         "votes_yay": 21,
         "votes_nay": 6,
         "votes_abstain": 1,
         "votes_absent": 7,
-        "category": "Misc.",
+        "category": "Infrastructure",
         "status": null
     },
     {
@@ -215,12 +215,12 @@
         "date": "2026-11-21",
         "proposer": "eruween (ID: 842809293258752000)",
         "doc_link": null,
-        "main_goal": "The Private Capital & Infrastructure Concession (PCIC) Act",
+        "main_goal": "The PCIC Act seeks to enable private capital to finance and operate public infrastructure through long-term concession agreements, transferring construction, operation, and revenue-collection rights to private investors.",
         "votes_yay": 13,
         "votes_nay": 18,
         "votes_abstain": 2,
         "votes_absent": 2,
-        "category": "Misc.",
+        "category": "Infrastructure",
         "status": null
     },
     {
@@ -229,12 +229,12 @@
         "date": "2026-11-20",
         "proposer": "lubangiv (ID: 1363223655596691789)",
         "doc_link": "https://docs.google.com/document/d/1PnoQzZrN4heguaQ2odBi6qt0aFVyoJtlmzcP66ddDJY",
-        "main_goal": "Amendment to National Guard Act of 1986",
+        "main_goal": "To establish a part-time regional National Guard system to improve emergency preparedness and fill the gap left by demobilization, while setting limits on regional military forces and creating a federal operational reserve.",
         "votes_yay": 19,
         "votes_nay": 4,
         "votes_abstain": 5,
         "votes_absent": 7,
-        "category": "Misc.",
+        "category": "Security & Justice",
         "status": null
     },
     {
@@ -243,12 +243,12 @@
         "date": "2026-11-19",
         "proposer": "lubangiv (ID: 1363223655596691789)",
         "doc_link": "https://docs.google.com/document/d/1NAX-MzKecQf9Zok_DwdvZSLneMz-0UcgX73SUup8kQw",
-        "main_goal": "Strategic Grain Security Act",
+        "main_goal": "Establish a six-month strategic grain reserve combining a government-owned 60-day emergency stock with 120-day compulsory reserve contracts held by licensed private producers and cooperatives, with strictly limited release conditions to guard against supply shocks.",
         "votes_yay": 26,
         "votes_nay": 2,
         "votes_abstain": 0,
         "votes_absent": 7,
-        "category": "Misc.",
+        "category": "Economy",
         "status": null
     },
     {
@@ -257,12 +257,12 @@
         "date": "2026-11-18",
         "proposer": "magicalmeowgician (ID: 482703830484647937)",
         "doc_link": null,
-        "main_goal": "Investiture vote in Francis Urquhart (<@1363223655596691789>) as the leader of a governing coalition between Convergence and Alliance, with the Jasfelts providing supply and confidence.",
+        "main_goal": "To formally invest Francis Urquhart as leader of a governing coalition between Convergence and Alliance, with the Jasfelts providing supply and confidence.",
         "votes_yay": 19,
         "votes_nay": 12,
         "votes_abstain": 3,
         "votes_absent": 1,
-        "category": "Misc.",
+        "category": "Government & Nominations",
         "status": null
     },
     {
@@ -271,12 +271,12 @@
         "date": "2026-11-18",
         "proposer": "aalborg (ID: 508032256166854666)",
         "doc_link": null,
-        "main_goal": "Nomination of Willard W. Coles as Speaker of the House",
+        "main_goal": "To confirm the nomination of Willard W. Coles as Speaker of the House.",
         "votes_yay": 24,
         "votes_nay": 8,
         "votes_abstain": 0,
         "votes_absent": 3,
-        "category": "Misc.",
+        "category": "Government & Nominations",
         "status": null
     },
     {
@@ -285,12 +285,12 @@
         "date": "2026-11-17",
         "proposer": "eruween (ID: 842809293258752000)",
         "doc_link": null,
-        "main_goal": "Nominate Reijo Alamets\u00e4 as the Vice President of Caprica",
+        "main_goal": "To confirm Reijo Alamets\u00e4 as Vice President of Caprica through a legislative nomination vote.",
         "votes_yay": 17,
         "votes_nay": 16,
         "votes_abstain": 0,
         "votes_absent": 2,
-        "category": "Misc.",
+        "category": "Government & Nominations",
         "status": null
     },
     {
