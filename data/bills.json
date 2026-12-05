@@ -1,5 +1,19 @@
 [
     {
+        "id": 778,
+        "title": "Hautham Science Park Act",
+        "date": "2026-12-05",
+        "proposer": "lubangiv (ID: 1363223655596691789)",
+        "doc_link": "https://docs.google.com/document/d/1VVGHhjkFx9RGuTYGgOjs49eaMshe7aRlnxVD9uSLgto",
+        "main_goal": "Establish a jointly governed science park across Chasmia and Kalahooska with public land ownership, open-access research facilities, streamlined planning and visas, and supporting infrastructure to attract research and investment.",
+        "votes_yay": null,
+        "votes_nay": null,
+        "votes_abstain": null,
+        "votes_absent": null,
+        "category": "Economy",
+        "status": null
+    },
+    {
         "id": 777,
         "title": "Fair Access, Infrastructure and Regulation Act 2079",
         "date": "2026-11-30",
