@@ -1,5 +1,19 @@
 [
     {
+        "id": 779,
+        "title": "MEPA Act",
+        "date": "2026-12-07",
+        "proposer": "pennymordaunt (ID: 1556743892152361075)",
+        "doc_link": "https://docs.google.com/document/d/1roiJNiNh_A8KDq_g7b9FgQcfaBATfx7WtyjkUHxVUv0",
+        "main_goal": "To appropriate \u20b390 million in emergency federal funding to Moeras for cyclone preparation, covering food and water supplies, flood prevention equipment, and emergency energy grid protection.",
+        "votes_yay": null,
+        "votes_nay": null,
+        "votes_abstain": null,
+        "votes_absent": null,
+        "category": "Infrastructure",
+        "status": null
+    },
+    {
         "id": 778,
         "title": "Hautham Science Park Act",
         "date": "2026-12-05",
