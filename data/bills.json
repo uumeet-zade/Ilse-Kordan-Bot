@@ -1,5 +1,19 @@
 [
     {
+        "id": 781,
+        "title": "Caprican Clinical Practice Revitalisation Act",
+        "date": "2026-12-17",
+        "proposer": "lynism. (ID: 610453628657860654)",
+        "doc_link": "https://docs.google.com/document/d/1p2mAp2bktMNbpVkvW2taL9ZAfCbnFPu-lCjBxN2nqlM",
+        "main_goal": "To revitalize Caprican clinical practice by restructuring the National Ambulance Service, expanding paramedic specializations such as Extended Care Paramedic, streamlining staffing and resource allocation, and improving prehospital care and community-based treatment to reduce pressure on hospitals and address workforce burnout.",
+        "votes_yay": null,
+        "votes_nay": null,
+        "votes_abstain": null,
+        "votes_absent": null,
+        "category": "Public Health",
+        "status": null
+    },
+    {
         "id": 780,
         "title": "Nomination of <@877921042314711130> to serve as Prime Minister of Caprica, leading a government comprised of the following groups; REJ, SDA, ALP, REG, DM, NPP with JF confidence and supply.",
         "date": "2026-12-16",
