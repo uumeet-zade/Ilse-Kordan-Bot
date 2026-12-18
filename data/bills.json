@@ -1,5 +1,19 @@
 [
     {
+        "id": 782,
+        "title": "Shadow Cabinet Act",
+        "date": "2026-12-18",
+        "proposer": "07storm (ID: 792336271191441429)",
+        "doc_link": "https://docs.google.com/document/d/1XrBkIVJdwrb7QZ0KH8lzA2m342dIbSo8Idc--fzea2k",
+        "main_goal": "The Shadow Cabinet Act amends the Legal Status of the Shadow Cabinet of the Opposition Act 2063 to redefine how the Official Opposition and Leader of the Opposition are recognized and replaced, and to formally designate non-government, non-opposition members as the Crossbench.",
+        "votes_yay": null,
+        "votes_nay": null,
+        "votes_abstain": null,
+        "votes_absent": null,
+        "category": "Government & Nominations",
+        "status": null
+    },
+    {
         "id": 781,
         "title": "Caprican Clinical Practice Revitalisation Act",
         "date": "2026-12-17",
