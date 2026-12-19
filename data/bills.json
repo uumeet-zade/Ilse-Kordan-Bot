@@ -1,5 +1,19 @@
 [
     {
+        "id": 783,
+        "title": "VALOR Act",
+        "date": "2026-12-19",
+        "proposer": "sandrosdeton (ID: 725882874544259172)",
+        "doc_link": "https://docs.google.com/document/d/1X6p6Felz_kZ3wF89m_U7fTVuogJa-7hlScivbPLmScE",
+        "main_goal": "To provide comprehensive federal support for veterans and serving Armed Forces members through childcare assistance, employment and vocational training, housing investment, general welfare support, and an independent complaints office.",
+        "votes_yay": null,
+        "votes_nay": null,
+        "votes_abstain": null,
+        "votes_absent": null,
+        "category": "Social Policy",
+        "status": null
+    },
+    {
         "id": 782,
         "title": "Shadow Cabinet Act",
         "date": "2026-12-18",
