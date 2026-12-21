@@ -1,5 +1,24 @@
 [
     {
+        "id": 792,
+        "title": "Adopt the Amended WATER Act 2082",
+        "date": "2026-12-21",
+        "proposer": "_sedan_ (ID: 856577256561573898)",
+        "doc_link": "https://docs.google.com/document/d/1L4UmAnYVGU_yTkHBGckt-R1ajW1nG97s0ZzmBHdZ504",
+        "main_goal": "To fund water infrastructure modernization and treatment plant refurbishment through need-based block grants to regions, while protecting existing agricultural and industrial water rights.",
+        "votes_yay": null,
+        "votes_nay": null,
+        "votes_abstain": null,
+        "votes_absent": null,
+        "chamber": "House",
+        "senate_yay": null,
+        "senate_nay": null,
+        "senate_abstain": null,
+        "senate_absent": null,
+        "category": "Infrastructure",
+        "status": null
+    },
+    {
         "id": 784,
         "title": "**WATER Act 2082**",
         "date": "2026-12-21",
