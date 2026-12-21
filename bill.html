@@ -137,6 +137,28 @@
                             </div>
                         </div>
                     </div>
+                    ` : bill.senate_yay !== null && bill.senate_yay !== undefined ? `
+                    <div class="section votes">
+                        <h3>Senate Vote Results</h3>
+                        <div style="display: flex; gap: 2rem; margin-top: 1rem; flex-wrap: wrap;">
+                            <div style="background-color: rgba(74, 222, 128, 0.1); border-left: 4px solid #4ade80; padding: 1rem 1.5rem; flex-grow: 1;">
+                                <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #4ade80; margin-bottom: 0.5rem;">Yay</div>
+                                <div style="font-size: 2rem; font-weight: 800; color: #fff;">${bill.senate_yay}</div>
+                            </div>
+                            <div style="background-color: rgba(248, 113, 113, 0.1); border-left: 4px solid #f87171; padding: 1rem 1.5rem; flex-grow: 1;">
+                                <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #f87171; margin-bottom: 0.5rem;">Nay</div>
+                                <div style="font-size: 2rem; font-weight: 800; color: #fff;">${bill.senate_nay}</div>
+                            </div>
+                            <div style="background-color: rgba(251, 191, 36, 0.1); border-left: 4px solid #fbbf24; padding: 1rem 1.5rem; flex-grow: 1;">
+                                <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #fbbf24; margin-bottom: 0.5rem;">Abstain</div>
+                                <div style="font-size: 2rem; font-weight: 800; color: #fff;">${bill.senate_abstain}</div>
+                            </div>
+                            <div style="background-color: rgba(156, 163, 175, 0.1); border-left: 4px solid #9ca3af; padding: 1rem 1.5rem; flex-grow: 1;">
+                                <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #9ca3af; margin-bottom: 0.5rem;">Absent</div>
+                                <div style="font-size: 2rem; font-weight: 800; color: #fff;">${bill.senate_absent}</div>
+                            </div>
+                        </div>
+                    </div>
                     ` : bill.votes_yay !== null && bill.votes_yay !== undefined ? `
                     <div class="section votes">
                         <h3>Vote Results</h3>
@@ -159,7 +181,7 @@
                             </div>
                         </div>
                     </div>
-                    ` : (bill.id >= 694 ? `
+                    ` : (bill.id >= 694 && (!bill.date || bill.date < '2026-10-20') ? `
                     <div class="section votes">
                         <h3>Vote Results</h3>
                         <div style="background-color: rgba(96, 165, 250, 0.1); border-left: 4px solid #60a5fa; padding: 1.5rem; display: flex; align-items: center; gap: 1rem; margin-top: 1rem;">
