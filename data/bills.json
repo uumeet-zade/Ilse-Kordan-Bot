@@ -29,7 +29,7 @@
         "votes_nay": null,
         "votes_abstain": null,
         "votes_absent": null,
-        "chamber": "House",
+        "chamber": "Both",
         "senate_yay": null,
         "senate_nay": null,
         "senate_abstain": null,
