@@ -1,5 +1,19 @@
 [
     {
+        "id": 784,
+        "title": "**WATER Act 2082**",
+        "date": "2026-12-21",
+        "proposer": "solarite._. (ID: 621688056562319381)",
+        "doc_link": "https://docs.google.com/document/d/1hqB_eqAgQXuSAihQEZEJm4jtMU-e3VpZWe6rzmAeF0o",
+        "main_goal": "The WATER Act 2082 seeks to fund the refurbishment and modernization of water treatment plants through unconditional block grants to regions, shift plants to renewable energy, establish municipal/regional oversight authorities, and protect existing agricultural and industrial water rights.",
+        "votes_yay": null,
+        "votes_nay": null,
+        "votes_abstain": null,
+        "votes_absent": null,
+        "category": "Infrastructure",
+        "status": null
+    },
+    {
         "id": 783,
         "title": "VALOR Act",
         "date": "2026-12-19",
