@@ -1,5 +1,24 @@
 [
     {
+        "id": 794,
+        "title": "Call an in/out referendum on Caprica\u2019s membership of the Columbian Union.",
+        "date": "2026-12-23",
+        "proposer": "billy_clitoris (ID: 1266679401383198781)",
+        "doc_link": null,
+        "main_goal": "To hold a national in/out referendum on whether Caprica should remain a member of the Columbian Union.",
+        "votes_yay": null,
+        "votes_nay": null,
+        "votes_abstain": null,
+        "votes_absent": null,
+        "chamber": "House",
+        "senate_yay": null,
+        "senate_nay": null,
+        "senate_abstain": null,
+        "senate_absent": null,
+        "category": "Foreign Policy",
+        "status": null
+    },
+    {
         "id": 793,
         "title": "**SAIL Act**",
         "date": "2026-12-23",
