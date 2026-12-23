@@ -1,5 +1,24 @@
 [
     {
+        "id": 793,
+        "title": "**SAIL Act**",
+        "date": "2026-12-23",
+        "proposer": "lubangiv (ID: 1363223655596691789)",
+        "doc_link": "https://docs.google.com/document/d/1rpS1jGAxZ-psnhxvu3uzf4omkQRLnwZXBw0baeM1FyU",
+        "main_goal": "Establish two independent bodies\u2014the Halcyon Institute for language, culture, and education, and ARC (Airwaves of the Republic of Caprica) as an international broadcaster\u2014to promote Caprican knowledge and goodwill abroad, especially on the Columbian continent.",
+        "votes_yay": null,
+        "votes_nay": null,
+        "votes_abstain": null,
+        "votes_absent": null,
+        "chamber": "House",
+        "senate_yay": null,
+        "senate_nay": null,
+        "senate_abstain": null,
+        "senate_absent": null,
+        "category": "Foreign Policy",
+        "status": null
+    },
+    {
         "id": 792,
         "title": "Adopt the Amended WATER Act 2082",
         "date": "2026-12-21",
