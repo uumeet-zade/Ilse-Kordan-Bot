@@ -1,205 +1,222 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bill Details - Caprican Bills Archive</title>
+    <title>Bill Record — Parliament of Caprica</title>
+    <script>
+        (function () {
+            var saved = localStorage.getItem('caprica_theme');
+            document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <style>
-        .bill-container {
-            max-width: 1600px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-        .back-link {
-            display: inline-block;
-            margin-bottom: 2rem;
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .back-link:hover {
-            text-decoration: underline;
-        }
-        .bill-detail-panel {
-            padding: 3rem;
-            width: 100%;
-            margin: 0 auto;
-        }
-        .bill-detail-panel h1 {
-            font-size: 1.8rem;
-            color: var(--text-main);
-            margin-bottom: 1rem;
-            line-height: 1.4;
-            overflow-wrap: break-word;
-            word-break: break-word;
-        }
-        .bill-detail-panel .date {
-            color: var(--text-muted);
-            margin-bottom: 2rem;
-            display: block;
-        }
-        .bill-detail-panel .meta {
-            margin-bottom: 2rem;
-        }
-        .bill-detail-panel .section {
-            margin-top: 2rem;
-        }
-        .bill-detail-panel .section p {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            white-space: pre-wrap;
-        }
-        .doc-button {
-            display: inline-block;
-            background-color: var(--accent);
-            color: #000;
-            padding: 0.8rem 1.5rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 0;
-            margin-top: 1rem;
-            transition: background-color 0.2s, transform 0.1s;
-        }
-        .doc-button:hover {
-            background-color: #3b82f6;
-            text-decoration: none;
-            color: #000;
-            transform: translateY(-2px);
-        }
-    </style>
 </head>
 <body>
-    <div class="bill-container">
-        <a href="index.html" class="back-link">← Back to Archive</a>
-        
-        <div class="flat-panel bill-detail-panel" id="billContent">
-            <div class="loader">Loading bill details...</div>
+    <div class="gov-banner">
+        <div class="gov-banner-inner">
+            <div class="gov-banner-left">
+                <img src="assets/caprica-flag.png" alt="Flag of Caprica" class="gov-flag" width="20" height="12">
+                <span class="gov-banner-text">Republic of Caprica — Official Parliamentary Record</span>
+            </div>
         </div>
     </div>
 
+    <header class="gov-masthead">
+        <div class="gov-masthead-inner">
+            <a href="index.html" class="gov-brand">
+                <img src="assets/coat-of-arms-white.png" alt="Coat of Arms of Caprica" class="gov-emblem" width="34" height="34">
+                <span class="gov-brand-text">
+                    <span class="gov-title">Parliament of Caprica</span>
+                    <span class="gov-subtitle">Office of the Parliamentary Records Commission</span>
+                </span>
+            </a>
+            <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Light</button>
+        </div>
+    </header>
+
+    <div class="shell shell--narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Parliamentary Bills</a>
+            <span aria-hidden="true">/</span>
+            <span id="crumbRef">Record</span>
+        </nav>
+
+        <main class="detail-card" id="billContent">
+            <span class="skeleton" style="width: 72%; height: 28px; margin-bottom: 18px;"></span>
+            <span class="skeleton" style="width: 100%; height: 40px; margin-bottom: 10px;"></span>
+            <span class="skeleton" style="width: 100%; height: 40px; margin-bottom: 24px;"></span>
+            <span class="skeleton" style="width: 100%; height: 15px; margin-bottom: 10px;"></span>
+            <span class="skeleton" style="width: 84%; height: 15px;"></span>
+        </main>
+
+        <footer class="gov-footer gov-footer--narrow">
+            <span>Parliament of Caprica</span>
+            <span>Office of the Parliamentary Records Commission</span>
+        </footer>
+    </div>
+
     <script>
+        function syncThemeButton() {
+            const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+            document.getElementById('themeToggle').textContent = cur === 'dark' ? 'Light' : 'Dark';
+        }
+
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+            const next = cur === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('caprica_theme', next);
+            syncThemeButton();
+        });
+        syncThemeButton();
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function cleanTitle(raw) {
+            return String(raw || 'Untitled bill')
+                .replace(/\*\*/g, '')
+                .replace(/<@!?(\d+)>/g, 'Member #$1')
+                .trim();
+        }
+
+        function cleanProposer(raw) {
+            return String(raw || 'Unknown')
+                .replace(/\s*\(ID:\s*\d+\)/gi, '')
+                .trim();
+        }
+
+        function formatDate(iso) {
+            if (!iso) return 'Unknown';
+            const parts = String(iso).split('-');
+            if (parts.length !== 3) return iso;
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const m = parseInt(parts[1], 10) - 1;
+            const d = parseInt(parts[2], 10);
+            if (m < 0 || m > 11 || Number.isNaN(d)) return iso;
+            return `${d} ${months[m]} ${parts[0]}`;
+        }
+
+        function renderVoteBlock(heading, yay, nay, abstain, absent) {
+            return `
+                <section class="vote-section" aria-label="${escapeHtml(heading)}">
+                    <h2 class="vote-heading">${escapeHtml(heading)}</h2>
+                    <div class="vote-grid">
+                        <div class="vote-cell">
+                            <div class="vote-label">Yay</div>
+                            <div class="vote-value">${yay}</div>
+                        </div>
+                        <div class="vote-cell">
+                            <div class="vote-label">Nay</div>
+                            <div class="vote-value">${nay}</div>
+                        </div>
+                        <div class="vote-cell">
+                            <div class="vote-label">Abstain</div>
+                            <div class="vote-value">${abstain}</div>
+                        </div>
+                        <div class="vote-cell">
+                            <div class="vote-label">Absent</div>
+                            <div class="vote-value">${absent}</div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
         async function loadBill() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const billId = parseInt(urlParams.get('id'));
-            
+            const container = document.getElementById('billContent');
+            const billId = parseInt(new URLSearchParams(window.location.search).get('id'), 10);
             if (!billId) {
-                document.getElementById('billContent').innerHTML = `<div class="error">Invalid bill ID.</div>`;
+                container.innerHTML = '<div class="state-message">Invalid bill ID.</div>';
                 return;
             }
-            
-            try {
 
-                
-                const response = await fetch(`data/bills.json?t=${new Date().getTime()}`);
-                const bills = await response.json();
-                
-                const bill = bills.find(b => b.id === billId);
-                
+            try {
+                const res = await fetch(`data/bills.json?t=${Date.now()}`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const bills = await res.json();
+                const bill = bills.find((b) => b.id === billId);
                 if (!bill) {
-                    document.getElementById('billContent').innerHTML = `<div class="error">Bill not found.</div>`;
+                    container.innerHTML = '<div class="state-message">Bill not found.</div>';
                     return;
                 }
-                
-                document.title = `${bill.title} - Caprican Bills Archive`;
-                
-                let docLinkHtml = '';
-                if (bill.doc_link && bill.doc_link !== 'No Link') {
-                    docLinkHtml = `<a href="${bill.doc_link}" target="_blank" class="doc-button">View Full Document ↗</a>`;
+
+                const title = cleanTitle(bill.title);
+                document.title = `No. ${bill.id} — ${title} — Parliament of Caprica`;
+                document.getElementById('crumbRef').textContent = `No. ${bill.id}`;
+
+                const chamberLabel = bill.chamber === 'Both' ? 'House and Senate' : (bill.chamber || 'House');
+                const badge = bill.status === 'Withdrawn'
+                    ? '<span class="badge badge--withdrawn">Withdrawn</span>'
+                    : (bill.senate_yay == null && bill.votes_yay == null && bill.id >= 694 && bill.date && bill.date < '2026-10-20'
+                        ? '<span class="badge badge--ongoing">Ongoing</span>'
+                        : '');
+
+                const docBtn = bill.doc_link && bill.doc_link !== 'No Link'
+                    ? `<div class="detail-actions"><a href="${escapeHtml(bill.doc_link)}" target="_blank" rel="noopener noreferrer" class="doc-link-btn">Open official text</a></div>`
+                    : '';
+
+                let votesHtml = '';
+                if (bill.status !== 'Withdrawn') {
+                    if (bill.senate_yay !== null && bill.senate_yay !== undefined) {
+                        votesHtml += renderVoteBlock('Senate vote', bill.senate_yay, bill.senate_nay, bill.senate_abstain, bill.senate_absent);
+                    }
+                    if (bill.votes_yay !== null && bill.votes_yay !== undefined) {
+                        votesHtml += renderVoteBlock('House vote', bill.votes_yay, bill.votes_nay, bill.votes_abstain, bill.votes_absent);
+                    }
                 }
-                
-                document.getElementById('billContent').innerHTML = `
-                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                        <h1 style="margin-bottom: 0;">${bill.title}</h1>
-                        ${bill.category ? `<span style="background-color: var(--accent); color: #000; padding: 0.3rem 0.8rem; border-radius: 4px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase;">${bill.category}</span>` : ''}
+
+                container.innerHTML = `
+                    <div class="detail-title-row">
+                        <h1 class="detail-title">${escapeHtml(title)}</h1>
+                        ${badge}
                     </div>
-                    <span class="date">${bill.date || 'Unknown Date'}</span>
-                    
-                    <div class="meta">
-                        <span class="proposer">By: ${bill.proposer || 'Unknown'}</span>
-                        ${docLinkHtml}
-                    </div>
-                    
-                    <div class="section main-goal">
-                        <h3>Main Goal</h3>
-                        <p>${bill.main_goal || 'Not specified'}</p>
-                    </div>
-                    
-                    ${bill.status === 'Withdrawn' ? `
-                    <div class="section votes">
-                        <h3>Vote Results</h3>
-                        <div style="background-color: rgba(248, 113, 113, 0.1); border-left: 4px solid #f87171; padding: 1.5rem; display: flex; align-items: center; gap: 1rem; margin-top: 1rem;">
-                            <span style="font-size: 2rem;">🚫</span>
-                            <div>
-                                <div style="font-size: 1.2rem; font-weight: 700; color: #f87171;">Withdrawn</div>
-                                <div style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.2rem;">This bill was withdrawn before the vote concluded.</div>
-                            </div>
+                    <div class="record-table">
+                        <div class="record-cell">
+                            <span class="record-label">Reference</span>
+                            <span class="record-value">Bill No. ${bill.id}</span>
+                        </div>
+                        <div class="record-cell">
+                            <span class="record-label">Date</span>
+                            <span class="record-value">${escapeHtml(formatDate(bill.date))}</span>
+                        </div>
+                        <div class="record-cell">
+                            <span class="record-label">Chamber</span>
+                            <span class="record-value">${escapeHtml(chamberLabel)}</span>
+                        </div>
+                        <div class="record-cell">
+                            <span class="record-label">Proposer</span>
+                            <span class="record-value">${escapeHtml(cleanProposer(bill.proposer))}</span>
+                        </div>
+                        <div class="record-cell">
+                            <span class="record-label">Category</span>
+                            <span class="record-value">${escapeHtml(bill.category || 'General')}</span>
+                        </div>
+                        <div class="record-cell">
+                            <span class="record-label">Status</span>
+                            <span class="record-value">${escapeHtml(bill.status || 'Recorded')}</span>
                         </div>
                     </div>
-                    ` : bill.senate_yay !== null && bill.senate_yay !== undefined ? `
-                    <div class="section votes">
-                        <h3>Senate Vote Results</h3>
-                        <div style="display: flex; gap: 2rem; margin-top: 1rem; flex-wrap: wrap;">
-                            <div style="background-color: rgba(74, 222, 128, 0.1); border-left: 4px solid #4ade80; padding: 1rem 1.5rem; flex-grow: 1;">
-                                <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #4ade80; margin-bottom: 0.5rem;">Yay</div>
-                                <div style="font-size: 2rem; font-weight: 800; color: #fff;">${bill.senate_yay}</div>
-                            </div>
-                            <div style="background-color: rgba(248, 113, 113, 0.1); border-left: 4px solid #f87171; padding: 1rem 1.5rem; flex-grow: 1;">
-                                <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #f87171; margin-bottom: 0.5rem;">Nay</div>
-                                <div style="font-size: 2rem; font-weight: 800; color: #fff;">${bill.senate_nay}</div>
-                            </div>
-                            <div style="background-color: rgba(251, 191, 36, 0.1); border-left: 4px solid #fbbf24; padding: 1rem 1.5rem; flex-grow: 1;">
-                                <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #fbbf24; margin-bottom: 0.5rem;">Abstain</div>
-                                <div style="font-size: 2rem; font-weight: 800; color: #fff;">${bill.senate_abstain}</div>
-                            </div>
-                            <div style="background-color: rgba(156, 163, 175, 0.1); border-left: 4px solid #9ca3af; padding: 1rem 1.5rem; flex-grow: 1;">
-                                <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #9ca3af; margin-bottom: 0.5rem;">Absent</div>
-                                <div style="font-size: 2rem; font-weight: 800; color: #fff;">${bill.senate_absent}</div>
-                            </div>
-                        </div>
-                    </div>
-                    ` : bill.votes_yay !== null && bill.votes_yay !== undefined ? `
-                    <div class="section votes">
-                        <h3>Vote Results</h3>
-                        <div style="display: flex; gap: 2rem; margin-top: 1rem; flex-wrap: wrap;">
-                            <div style="background-color: rgba(74, 222, 128, 0.1); border-left: 4px solid #4ade80; padding: 1rem 1.5rem; flex-grow: 1;">
-                                <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #4ade80; margin-bottom: 0.5rem;">Yay</div>
-                                <div style="font-size: 2rem; font-weight: 800; color: #fff;">${bill.votes_yay}</div>
-                            </div>
-                            <div style="background-color: rgba(248, 113, 113, 0.1); border-left: 4px solid #f87171; padding: 1rem 1.5rem; flex-grow: 1;">
-                                <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #f87171; margin-bottom: 0.5rem;">Nay</div>
-                                <div style="font-size: 2rem; font-weight: 800; color: #fff;">${bill.votes_nay}</div>
-                            </div>
-                            <div style="background-color: rgba(251, 191, 36, 0.1); border-left: 4px solid #fbbf24; padding: 1rem 1.5rem; flex-grow: 1;">
-                                <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #fbbf24; margin-bottom: 0.5rem;">Abstain</div>
-                                <div style="font-size: 2rem; font-weight: 800; color: #fff;">${bill.votes_abstain}</div>
-                            </div>
-                            <div style="background-color: rgba(156, 163, 175, 0.1); border-left: 4px solid #9ca3af; padding: 1rem 1.5rem; flex-grow: 1;">
-                                <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #9ca3af; margin-bottom: 0.5rem;">Absent</div>
-                                <div style="font-size: 2rem; font-weight: 800; color: #fff;">${bill.votes_absent}</div>
-                            </div>
-                        </div>
-                    </div>
-                    ` : (bill.id >= 694 && (!bill.date || bill.date < '2026-10-20') ? `
-                    <div class="section votes">
-                        <h3>Vote Results</h3>
-                        <div style="background-color: rgba(96, 165, 250, 0.1); border-left: 4px solid #60a5fa; padding: 1.5rem; display: flex; align-items: center; gap: 1rem; margin-top: 1rem;">
-                            <span style="font-size: 2rem;">⏳</span>
-                            <div>
-                                <div style="font-size: 1.2rem; font-weight: 700; color: #60a5fa;">Vote still ongoing</div>
-                                <div style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.2rem;">Final results will appear here once the poll closes.</div>
-                            </div>
-                        </div>
-                    </div>
-                    ` : '')}
+                    <div class="detail-section-label">Summary</div>
+                    <p class="detail-summary">${escapeHtml(bill.main_goal || 'No summary recorded.')}</p>
+                    ${docBtn}
+                    ${votesHtml}
                 `;
-            } catch (error) {
-                document.getElementById('billContent').innerHTML = `<div class="error">Failed to load bill data.</div>`;
-                console.error('Error fetching bills:', error);
+            } catch (err) {
+                container.innerHTML = '<div class="state-message">Could not load this bill. Reload the page to try again.</div>';
+                console.error('Error fetching bill:', err);
             }
         }
-        
+
         loadBill();
     </script>
 </body>

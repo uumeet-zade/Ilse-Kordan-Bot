@@ -1,152 +1,303 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Caprican Bills Database</title>
+    <title>Parliamentary Bills — Parliament of Caprica</title>
+    <script>
+        (function () {
+            var saved = localStorage.getItem('caprica_theme');
+            document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <header class="flat-header">
-            <div class="header-content">
-                <h1>Caprican Bills Archive</h1>
-                <p>Ilse Kordan's Legislative Analysis</p>
-                <input type="text" id="searchInput" placeholder="Search bills, proposers, or topics..." class="search-bar">
+    <div class="gov-banner">
+        <div class="gov-banner-inner">
+            <div class="gov-banner-left">
+                <img src="assets/caprica-flag.png" alt="Flag of Caprica" class="gov-flag" width="20" height="12">
+                <span class="gov-banner-text">Republic of Caprica — Official Parliamentary Record</span>
             </div>
-            
-            <div class="status-bar" id="statusBar">
-                <div class="status-indicator">
-                    <span class="dot" id="statusDot"></span>
-                    <span id="statusText">Checking...</span>
-                </div>
-                <div class="last-update" id="lastUpdate">Last Updated: Checking...</div>
+            <div class="status-meta" id="statusMeta" aria-live="polite">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Checking</span>
             </div>
-        </header>
-        
-        <main id="billsContainer" class="bills-grid">
-            <div class="loader">Loading database...</div>
+        </div>
+    </div>
+
+    <header class="gov-masthead">
+        <div class="gov-masthead-inner">
+            <a href="index.html" class="gov-brand">
+                <img src="assets/coat-of-arms-white.png" alt="Coat of Arms of Caprica" class="gov-emblem" width="34" height="34">
+                <span class="gov-brand-text">
+                    <span class="gov-title">Parliament of Caprica</span>
+                    <span class="gov-subtitle">Office of the Parliamentary Records Commission</span>
+                </span>
+            </a>
+            <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Light</button>
+        </div>
+    </header>
+
+    <div class="shell">
+        <div class="page-head">
+            <h1 class="page-title">Parliamentary Bills</h1>
+            <span class="result-count" id="resultCount"></span>
+        </div>
+
+        <section class="controls" aria-label="Filter bills">
+            <div class="search-wrap">
+                <input
+                    type="search"
+                    id="searchInput"
+                    class="search-input"
+                    placeholder="Search bills, proposers, or topics"
+                    autocomplete="off"
+                    aria-label="Search bills"
+                >
+            </div>
+            <div class="filter-tabs" role="tablist" aria-label="Chamber">
+                <button type="button" class="filter-tab active" data-chamber="all" role="tab" aria-selected="true">All</button>
+                <button type="button" class="filter-tab" data-chamber="House" role="tab" aria-selected="false">House</button>
+                <button type="button" class="filter-tab" data-chamber="Senate" role="tab" aria-selected="false">Senate</button>
+                <button type="button" class="filter-tab" data-chamber="Both" role="tab" aria-selected="false">Both</button>
+            </div>
+        </section>
+
+        <main class="ledger" aria-label="Bills register">
+            <div class="ledger-head" aria-hidden="true">
+                <span>Ref</span>
+                <span>Bill</span>
+                <span>Chamber</span>
+                <span class="col-right">Vote</span>
+                <span class="col-right">Date</span>
+            </div>
+            <div id="billsList"></div>
+            <div class="ledger-footer" id="ledgerFooter" hidden>
+                <button type="button" class="load-more-btn" id="loadMoreBtn">Show more</button>
+            </div>
         </main>
+
+        <footer class="gov-footer">
+            <span>Parliament of Caprica</span>
+            <span>Office of the Parliamentary Records Commission</span>
+        </footer>
     </div>
 
     <script>
+        const PAGE_SIZE = 50;
         let allBills = [];
+        let filteredBills = [];
+        let visibleCount = PAGE_SIZE;
+        let activeChamber = 'all';
 
-        function renderBills(bills) {
-            const container = document.getElementById('billsContainer');
-            if (bills.length === 0) {
-                container.innerHTML = `<div class="empty">No bills found matching your search.</div>`;
-                return;
+        function syncThemeButton() {
+            const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+            document.getElementById('themeToggle').textContent = cur === 'dark' ? 'Light' : 'Dark';
+        }
+
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+            const next = cur === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('caprica_theme', next);
+            syncThemeButton();
+        });
+        syncThemeButton();
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function cleanTitle(raw) {
+            return String(raw || 'Untitled bill')
+                .replace(/\*\*/g, '')
+                .replace(/<@!?(\d+)>/g, 'Member #$1')
+                .trim();
+        }
+
+        function cleanProposer(raw) {
+            return String(raw || 'Unknown')
+                .replace(/\s*\(ID:\s*\d+\)/gi, '')
+                .trim();
+        }
+
+        function formatDate(iso) {
+            if (!iso) return '—';
+            const parts = String(iso).split('-');
+            if (parts.length !== 3) return iso;
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const m = parseInt(parts[1], 10) - 1;
+            const d = parseInt(parts[2], 10);
+            if (m < 0 || m > 11 || Number.isNaN(d)) return iso;
+            return `${d} ${months[m]} ${parts[0]}`;
+        }
+
+        function formatVoteCell(bill) {
+            if (bill.status === 'Withdrawn') return '—';
+            if (bill.senate_yay !== null && bill.senate_yay !== undefined) {
+                return `S ${bill.senate_yay}–${bill.senate_nay}–${bill.senate_abstain}`;
             }
-            
-            container.innerHTML = bills.map((bill, index) => `
-                <a href="bill.html?id=${bill.id}" class="bill-card flat-panel clickable" style="text-decoration: none; color: inherit;">
-                    <div class="bill-header">
-                        <div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
-                            <h2 class="truncate" style="flex-grow: 1; padding-right: 1rem;">${bill.title}</h2>
-                            ${bill.category ? `<span style="background-color: var(--accent); color: #000; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; white-space: nowrap;">${bill.category}</span>` : ''}
-                        </div>
-                        <span class="date">${bill.date || 'Unknown Date'}</span>
+            if (bill.votes_yay !== null && bill.votes_yay !== undefined) {
+                return `${bill.votes_yay}–${bill.votes_nay}–${bill.votes_abstain}`;
+            }
+            return '—';
+        }
+
+        function exceptionBadge(bill) {
+            if (bill.status === 'Withdrawn') {
+                return '<span class="badge badge--withdrawn">Withdrawn</span>';
+            }
+            if (
+                bill.senate_yay == null &&
+                bill.votes_yay == null &&
+                bill.id >= 694 &&
+                bill.date &&
+                bill.date < '2026-10-20'
+            ) {
+                return '<span class="badge badge--ongoing">Ongoing</span>';
+            }
+            return '';
+        }
+
+        function renderSkeleton(rows = 10) {
+            const list = document.getElementById('billsList');
+            list.innerHTML = Array.from({ length: rows }, () => `
+                <div class="skeleton-row" aria-hidden="true">
+                    <span class="skeleton" style="width: 48px; height: 14px;"></span>
+                    <div>
+                        <span class="skeleton" style="width: 62%; height: 16px; margin-bottom: 8px;"></span>
+                        <span class="skeleton" style="width: 38%; height: 13px;"></span>
                     </div>
-                    <div class="meta">
-                        <span class="proposer truncate-short">By: ${bill.proposer || 'Unknown'}</span>
-                        ${(bill.chamber && (bill.chamber !== 'House' || (bill.date && bill.date >= '2026-10-20'))) ? `<span style="font-size: 0.75rem; font-weight: 600; padding: 0.15rem 0.45rem; border-radius: 4px; background: rgba(129, 140, 248, 0.15); color: #a5b4fc;">${bill.chamber === 'Both' ? 'House & Senate' : bill.chamber}</span>` : ''}
-                    </div>
-                    ${bill.status === 'Withdrawn' ? `
-                    <div style="margin-bottom: 1rem; font-size: 0.9rem; font-weight: 600; color: #f87171; display: flex; align-items: center; gap: 0.5rem;">
-                        <span>🚫</span> Withdrawn
-                    </div>
-                    ` : bill.senate_yay !== null && bill.senate_yay !== undefined ? `
-                    <div style="margin-bottom: 1rem; font-size: 0.9rem; font-weight: 600; display: flex; gap: 0.8rem; flex-wrap: wrap;">
-                        <span style="color: #a5b4fc;">🏛️ Senate:</span>
-                        <span style="color: #4ade80;">✅ ${bill.senate_yay}</span>
-                        <span style="color: #f87171;">❌ ${bill.senate_nay}</span>
-                        <span style="color: #fbbf24;">🟨 ${bill.senate_abstain}</span>
-                        <span style="color: #9ca3af;">👻 ${bill.senate_absent}</span>
-                    </div>
-                    ` : bill.votes_yay !== null && bill.votes_yay !== undefined ? `
-                    <div style="margin-bottom: 1rem; font-size: 0.9rem; font-weight: 600; display: flex; gap: 0.8rem;">
-                        <span style="color: #4ade80;">✅ ${bill.votes_yay}</span>
-                        <span style="color: #f87171;">❌ ${bill.votes_nay}</span>
-                        <span style="color: #fbbf24;">🟨 ${bill.votes_abstain}</span>
-                        <span style="color: #9ca3af;">👻 ${bill.votes_absent}</span>
-                    </div>
-                    ` : (bill.id >= 694 && (!bill.date || bill.date < '2026-10-20') ? `
-                    <div style="margin-bottom: 1rem; font-size: 0.9rem; font-weight: 600; color: #60a5fa; display: flex; align-items: center; gap: 0.5rem;">
-                        <span>⏳</span> Vote still ongoing
-                    </div>
-                    ` : '')}
-                    
-                    <div class="section main-goal">
-                        <h3>Main Goal</h3>
-                        <p class="truncate-multi">${bill.main_goal || 'Not specified'}</p>
-                    </div>
-                </a>
+                    <span class="skeleton" style="width: 52px; height: 14px;"></span>
+                    <span class="skeleton" style="width: 68px; height: 14px; margin-left: auto;"></span>
+                    <span class="skeleton" style="width: 76px; height: 14px; margin-left: auto;"></span>
+                </div>
             `).join('');
         }
-        
-        // Store current displayed bills to map index correctly
-        let currentDisplayedBills = [];
-        
-        function updateDisplay(bills) {
-            currentDisplayedBills = bills;
-            renderBills(bills);
-        }
-        
-        async function fetchBills() {
-            try {
-                const response = await fetch(`data/bills.json?t=${new Date().getTime()}`);
-                allBills = await response.json();
-                updateDisplay(allBills);
-            } catch (error) {
-                document.getElementById('billsContainer').innerHTML = `<div class="error">Failed to load bills.</div>`;
-                console.error('Error fetching bills:', error);
+
+        function renderRows() {
+            const list = document.getElementById('billsList');
+            const footer = document.getElementById('ledgerFooter');
+            const countEl = document.getElementById('resultCount');
+            countEl.textContent = `${filteredBills.length} ${filteredBills.length === 1 ? 'record' : 'records'}`;
+
+            if (filteredBills.length === 0) {
+                list.innerHTML = '<div class="state-message">No matching bills.</div>';
+                footer.hidden = true;
+                return;
+            }
+
+            const slice = filteredBills.slice(0, visibleCount);
+            list.innerHTML = slice.map((bill) => {
+                const ref = escapeHtml(`No. ${bill.id}`);
+                const title = escapeHtml(cleanTitle(bill.title));
+                const proposer = escapeHtml(cleanProposer(bill.proposer));
+                const category = bill.category ? escapeHtml(bill.category) : '';
+                const sub = category ? `${proposer}, ${category}` : proposer;
+                const chamber = escapeHtml(bill.chamber || 'House');
+                const vote = escapeHtml(formatVoteCell(bill));
+                const date = escapeHtml(formatDate(bill.date));
+                const badge = exceptionBadge(bill);
+                return `
+                    <a href="bill.html?id=${encodeURIComponent(bill.id)}" class="bill-row">
+                        <div class="bill-ref">${ref}</div>
+                        <div class="bill-primary">
+                            <div class="bill-title-line">
+                                <span class="bill-title">${title}</span>
+                                ${badge}
+                            </div>
+                            <div class="bill-sub">${sub}</div>
+                        </div>
+                        <div class="bill-cell bill-cell--chamber bill-cell--muted">${chamber}</div>
+                        <div class="bill-cell bill-cell--votes bill-cell--right">${vote}</div>
+                        <div class="bill-cell bill-cell--date bill-cell--right bill-cell--muted">${date}</div>
+                    </a>
+                `;
+            }).join('');
+
+            const remaining = filteredBills.length - slice.length;
+            if (remaining > 0) {
+                footer.hidden = false;
+                document.getElementById('loadMoreBtn').textContent = `Show more (${remaining} left)`;
+            } else {
+                footer.hidden = true;
             }
         }
 
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-            const term = e.target.value.toLowerCase();
-            const filtered = allBills.filter(b => 
-                (b.title && b.title.toLowerCase().includes(term)) ||
-                (b.proposer && b.proposer.toLowerCase().includes(term)) ||
-                (b.main_goal && b.main_goal.toLowerCase().includes(term)) ||
-                (b.category && b.category.toLowerCase().includes(term)) ||
-                (b.status && b.status.toLowerCase().includes(term))
-            );
-            updateDisplay(filtered);
-        });
-        
+        function applyFilters() {
+            const term = document.getElementById('searchInput').value.trim().toLowerCase();
+            filteredBills = allBills.filter((b) => {
+                const ch = b.chamber || 'House';
+                if (activeChamber !== 'all' && ch !== activeChamber) return false;
+                if (!term) return true;
+                return (
+                    String(b.id).includes(term) ||
+                    (b.title && b.title.toLowerCase().includes(term)) ||
+                    (b.proposer && b.proposer.toLowerCase().includes(term)) ||
+                    (b.main_goal && b.main_goal.toLowerCase().includes(term)) ||
+                    (b.category && b.category.toLowerCase().includes(term)) ||
+                    (b.status && b.status.toLowerCase().includes(term)) ||
+                    ch.toLowerCase().includes(term)
+                );
+            });
+            visibleCount = PAGE_SIZE;
+            renderRows();
+        }
+
+        async function fetchBills() {
+            renderSkeleton(10);
+            try {
+                const res = await fetch(`data/bills.json?t=${Date.now()}`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                allBills = await res.json();
+                applyFilters();
+            } catch (err) {
+                document.getElementById('billsList').innerHTML =
+                    '<div class="state-message">Could not load bills. Reload the page to try again.</div>';
+                console.error('Error fetching bills:', err);
+            }
+        }
+
         async function fetchStatus() {
             try {
-                // Add timestamp to bypass browser cache
-                const timestamp = new Date().getTime();
-                const response = await fetch(`data/status.json?t=${timestamp}`);
-                const status = await response.json();
-                
+                const res = await fetch(`data/status.json?t=${Date.now()}`);
+                if (!res.ok) return;
+                const status = await res.json();
                 const dot = document.getElementById('statusDot');
                 const text = document.getElementById('statusText');
-                const update = document.getElementById('lastUpdate');
-                
-                // Consider offline if no update in the last 3 hours (10800 seconds)
-                const isRecentlyUpdated = status.timestamp && ((Date.now() / 1000) - status.timestamp < 10800);
-                
-                if (status.online && isRecentlyUpdated) {
-                    dot.className = 'dot online';
-                    text.innerText = 'Bot Online';
-                } else {
-                    dot.className = 'dot offline';
-                    text.innerText = 'Bot Offline';
-                }
-                
-                update.innerText = 'Last Updated: ' + status.last_update;
-                
-            } catch (error) {
-                console.error("Status fetch failed", error);
+                const fresh = status.timestamp && (Date.now() / 1000 - status.timestamp < 10800);
+                dot.className = `status-dot ${status.online && fresh ? 'online' : 'offline'}`;
+                text.textContent = status.last_update ? `Updated ${status.last_update}` : (status.online ? 'Online' : 'Offline');
+            } catch (err) {
+                console.error('Status fetch failed:', err);
             }
         }
 
-        // Initialize
+        document.getElementById('searchInput').addEventListener('input', applyFilters);
+        document.getElementById('loadMoreBtn').addEventListener('click', () => {
+            visibleCount += PAGE_SIZE;
+            renderRows();
+        });
+        document.querySelectorAll('.filter-tab').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activeChamber = btn.dataset.chamber;
+                document.querySelectorAll('.filter-tab').forEach((b) => {
+                    const isActive = b === btn;
+                    b.classList.toggle('active', isActive);
+                    b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                });
+                applyFilters();
+            });
+        });
+
         fetchBills();
         fetchStatus();
     </script>

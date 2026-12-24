@@ -1,234 +1,824 @@
-:root {
-    --bg-color: #0d1117;
-    --text-main: #c9d1d9;
-    --text-muted: #8b949e;
-    --accent: #58a6ff;
-    --border-color: #30363d;
-    --panel-bg: #161b22;
-    --status-online: #2ea043;
-    --status-offline: #da3633;
+:root,
+[data-theme="dark"] {
+    --bg: #0a0f1a;
+    --surface: #111827;
+    --surface-subtle: #0d1320;
+    --surface-hover: #172033;
+    --ink: #f3f4f6;
+    --ink-secondary: #a8b3c4;
+    --ink-muted: #7b8799;
+    --border: #1e293b;
+    --border-strong: #334155;
+    --accent: #60a5fa;
+    --accent-btn: #1d4ed8;
+    --accent-btn-hover: #2563eb;
+    --ok: #22c55e;
+    --danger-bg: rgba(220, 38, 38, 0.14);
+    --danger-ink: #fca5a5;
+    --danger-border: rgba(248, 113, 113, 0.35);
+    --warn-bg: rgba(217, 119, 6, 0.14);
+    --warn-ink: #fcd34d;
+    --warn-border: rgba(251, 191, 36, 0.35);
+    --skeleton: #1c2638;
+    --tab-active-bg: #f3f4f6;
+    --tab-active-ink: #0a0f1a;
+    --gov-strip: #000024;
+    --gov-header: #001b54;
+    --gov-border: rgba(255, 255, 255, 0.14);
+    --radius: 3px;
+    --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
-* {
+[data-theme="light"] {
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --surface-subtle: #f8fafc;
+    --surface-hover: #f1f5f9;
+    --ink: #0f172a;
+    --ink-secondary: #475569;
+    --ink-muted: #64748b;
+    --border: #d8dee7;
+    --border-strong: #bfc8d6;
+    --accent: #003580;
+    --accent-btn: #001b54;
+    --accent-btn-hover: #0a2d73;
+    --ok: #15803d;
+    --danger-bg: #fef2f2;
+    --danger-ink: #b91c1c;
+    --danger-border: #fecaca;
+    --warn-bg: #fffbeb;
+    --warn-ink: #b45309;
+    --warn-border: #fde68a;
+    --skeleton: #e4e8ef;
+    --tab-active-bg: #001b54;
+    --tab-active-ink: #ffffff;
+    --gov-strip: #000024;
+    --gov-header: #001b54;
+    --gov-border: rgba(255, 255, 255, 0.14);
+    --radius: 3px;
+    --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
+html {
+    overflow-y: scroll;
+    -webkit-font-smoothing: antialiased;
+}
+
 body {
-    background-color: var(--bg-color);
-    color: var(--text-main);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    line-height: 1.6;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
     min-height: 100vh;
 }
 
-.container {
-    max-width: 1200px;
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+}
+
+/* Official Government Trust Strip */
+.gov-banner {
+    background: var(--gov-strip);
+    color: #cbd5e1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    height: 32px;
+}
+
+.gov-banner-inner {
+    max-width: 1100px;
+    height: 100%;
     margin: 0 auto;
-    padding: 2rem;
-}
-
-/* Header */
-.flat-header {
+    padding: 0 24px;
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: flex-start;
-    background: var(--panel-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 0;
-    padding: 2rem;
-    margin-bottom: 2rem;
+    gap: 12px;
+    font-size: 12px;
 }
 
-.header-content {
-    flex-grow: 1;
+.gov-banner-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
 }
 
-.flat-header h1 {
-    font-size: 2rem;
+.gov-flag {
+    width: 20px;
+    height: 12px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    flex-shrink: 0;
+}
+
+.gov-banner-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.status-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+    min-width: 175px;
+    justify-content: flex-end;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #64748b;
+    flex-shrink: 0;
+}
+
+.status-dot.online {
+    background: var(--ok);
+}
+
+.status-dot.offline {
+    background: #ef4444;
+}
+
+/* Official Parliamentary Masthead */
+.gov-masthead {
+    background: var(--gov-header);
+    color: #ffffff;
+    border-bottom: 1px solid var(--gov-border);
+    height: 72px;
+}
+
+.gov-masthead-inner {
+    max-width: 1100px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.gov-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.gov-emblem {
+    width: 34px;
+    height: 34px;
+    display: block;
+    flex-shrink: 0;
+}
+
+.gov-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.gov-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
     font-weight: 600;
-    margin-bottom: 0.5rem;
-    color: var(--text-main);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    color: #ffffff;
 }
 
-.flat-header p {
-    color: var(--text-muted);
-    font-size: 1.1rem;
-    margin-bottom: 1.5rem;
+.gov-subtitle {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.72);
+    line-height: 1.2;
 }
 
-.search-bar {
+.theme-btn {
+    height: 30px;
+    min-width: 64px;
+    padding: 0 11px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.theme-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.42);
+}
+
+.theme-btn:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+/* Page Shell */
+.shell {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+}
+
+.shell--narrow {
+    max-width: 820px;
+}
+
+/* Institutional Page Title Row */
+.page-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    min-height: 48px;
+}
+
+.page-title {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    line-height: 1.2;
+}
+
+.result-count {
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    min-width: 84px;
+    text-align: right;
+}
+
+/* Controls Row */
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    min-height: 38px;
+}
+
+.search-wrap {
+    flex: 1 1 280px;
+    max-width: 440px;
+}
+
+.search-input {
     width: 100%;
-    max-width: 500px;
-    padding: 0.75rem 1rem;
-    border-radius: 0;
-    border: 1px solid var(--border-color);
-    background: var(--bg-color);
-    color: var(--text-main);
-    font-size: 1rem;
+    height: 38px;
+    padding: 0 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+    color: var(--ink);
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.15s ease;
 }
 
-.search-bar:focus {
+.search-input::placeholder {
+    color: var(--ink-muted);
+}
+
+.search-input:focus {
     border-color: var(--accent);
 }
 
-/* Status Bar */
-.status-bar {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    background: var(--bg-color);
-    padding: 1rem;
-    border-radius: 0;
-    border: 1px solid var(--border-color);
-    min-width: 200px;
-}
-
-.status-indicator {
-    display: flex;
+.filter-tabs {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2px;
+    height: 38px;
     align-items: center;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-    font-size: 0.95rem;
 }
 
-.dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 0;
-    margin-right: 8px;
-    display: inline-block;
+.filter-tab {
+    height: 32px;
+    padding: 0 12px;
+    border: 0;
+    background: transparent;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
 }
 
-.dot.online {
-    background-color: var(--status-online);
+.filter-tab:hover {
+    color: var(--ink);
 }
 
-.dot.offline {
-    background-color: var(--status-offline);
+.filter-tab.active {
+    background: var(--tab-active-bg);
+    color: var(--tab-active-ink);
 }
 
-.last-update {
-    font-size: 0.85rem;
-    color: var(--text-muted);
+.filter-tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
 }
 
-/* Grid */
-.bills-grid {
+/* Official Legislative Ledger */
+.ledger {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.ledger-head {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: 72px minmax(0, 1fr) 92px 116px 104px;
+    gap: 16px;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-subtle);
+    font-size: 12px;
+    font-weight: 550;
+    color: var(--ink-muted);
 }
 
-/* Cards */
-.flat-panel {
-    background: var(--panel-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 0;
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    overflow-wrap: break-word;
-    word-break: break-word;
+.ledger-head .col-right {
+    text-align: right;
 }
 
-.bill-header h2 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--accent);
-    margin-bottom: 0.25rem;
-    overflow-wrap: break-word;
-    word-break: break-word;
-}
-
-.bill-header .date {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    font-weight: 500;
-}
-
-.meta {
-    display: flex;
-    justify-content: space-between;
+/* Full-row clickable link */
+.bill-row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) 92px 116px 104px;
+    gap: 16px;
     align-items: center;
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border-color);
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    padding: 13px 18px;
+    min-height: 68px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    transition: background-color 0.1s ease;
 }
 
-.doc-link {
+.bill-row:last-child {
+    border-bottom: 0;
+}
+
+.bill-row:hover {
+    background: var(--surface-hover);
+}
+
+.bill-row:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+    background: var(--surface-hover);
+}
+
+.bill-ref {
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.bill-primary {
+    min-width: 0;
+}
+
+.bill-title-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.bill-title {
+    font-size: 14.5px;
+    font-weight: 550;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bill-row:hover .bill-title {
     color: var(--accent);
-    text-decoration: none;
-    font-weight: 500;
 }
 
-.doc-link:hover {
+.bill-sub {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bill-cell {
+    font-size: 13px;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.bill-cell--right {
+    text-align: right;
+}
+
+.bill-cell--muted {
+    color: var(--ink-muted);
+}
+
+/* Badges are strictly for exceptions */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 7px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 550;
+    flex-shrink: 0;
+    border: 1px solid transparent;
+}
+
+.badge--withdrawn {
+    background: var(--danger-bg);
+    color: var(--danger-ink);
+    border-color: var(--danger-border);
+}
+
+.badge--ongoing {
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    border-color: var(--warn-border);
+}
+
+/* Pagination */
+.ledger-footer {
+    display: flex;
+    justify-content: center;
+    padding: 14px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-subtle);
+}
+
+.load-more-btn {
+    height: 34px;
+    padding: 0 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.load-more-btn:hover {
+    background: var(--surface-hover);
+    border-color: var(--ink-muted);
+}
+
+/* Empty & Error States */
+.state-message {
+    padding: 48px 24px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--ink-secondary);
+}
+
+/* One Skeleton System */
+.skeleton {
+    display: block;
+    background: var(--skeleton);
+    border-radius: 3px;
+    animation: skel-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes skel-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton {
+        animation: none;
+    }
+}
+
+.skeleton-row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) 92px 116px 104px;
+    gap: 16px;
+    align-items: center;
+    padding: 13px 18px;
+    min-height: 68px;
+    border-bottom: 1px solid var(--border);
+}
+
+.skeleton-row:last-child {
+    border-bottom: 0;
+}
+
+/* Bill Detail Page */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-bottom: 18px;
+    font-variant-numeric: tabular-nums;
+}
+
+.breadcrumb a {
+    color: var(--ink-secondary);
+}
+
+.breadcrumb a:hover {
+    color: var(--accent);
     text-decoration: underline;
 }
 
-.section h3 {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 0.25rem;
-    font-weight: 600;
+.detail-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
 }
 
-.main-goal p {
-    font-size: 0.95rem;
-    color: var(--text-main);
+.detail-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.detail-title {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.28;
+    color: var(--ink);
     overflow-wrap: break-word;
     word-break: break-word;
 }
 
-.loader, .error, .empty {
-    text-align: center;
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    grid-column: 1 / -1;
-    padding: 3rem;
+/* Official Key-Value Record Table */
+.record-table {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
 }
 
-/* Clickable Cards & Truncation */
-.clickable {
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-.clickable:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    border-color: var(--accent);
+.record-cell {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
 }
 
-.truncate {
-    white-space: nowrap;
+.record-cell:nth-child(odd) {
+    padding-right: 20px;
+}
+
+.record-cell:nth-child(even) {
+    padding-left: 20px;
+}
+
+.record-cell:nth-last-child(-n+2) {
+    border-bottom: 0;
+}
+
+.record-label {
+    color: var(--ink-muted);
+    flex-shrink: 0;
+}
+
+.record-value {
+    color: var(--ink);
+    font-weight: 500;
+    text-align: right;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 100%;
-    display: block;
 }
 
-.truncate-short {
-    white-space: nowrap;
+.detail-section-label {
+    margin-top: 24px;
+    font-size: 13px;
+    font-weight: 550;
+    color: var(--ink-secondary);
+    margin-bottom: 8px;
+}
+
+.detail-summary {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    max-width: 68ch;
+    white-space: pre-wrap;
+}
+
+.detail-actions {
+    margin-top: 22px;
+}
+
+.doc-link-btn {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 15px;
+    border-radius: var(--radius);
+    background: var(--accent-btn);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background-color 0.12s ease;
+}
+
+.doc-link-btn:hover {
+    background: var(--accent-btn-hover);
+}
+
+/* Vote Strip — hairline grid, zero colored left borders */
+.vote-section {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.vote-heading {
+    font-size: 13px;
+    font-weight: 550;
+    color: var(--ink-secondary);
+    margin-bottom: 12px;
+}
+
+.vote-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 250px;
-    display: inline-block;
+    background: var(--surface-subtle);
 }
 
-.truncate-multi {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-overflow: ellipsis;
+.vote-cell {
+    padding: 14px 16px;
+    border-right: 1px solid var(--border);
 }
 
+.vote-cell:last-child {
+    border-right: 0;
+}
 
+.vote-label {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+}
+
+.vote-value {
+    font-size: 24px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+}
+
+/* Official Footer */
+.gov-footer {
+    max-width: 1100px;
+    margin: 28px auto 0;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+}
+
+.gov-footer--narrow {
+    max-width: 820px;
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+    .gov-banner-inner,
+    .gov-masthead-inner {
+        padding: 0 14px;
+    }
+
+    .status-meta {
+        min-width: 0;
+    }
+
+    .shell {
+        padding: 20px 14px 48px;
+    }
+
+    .ledger-head {
+        display: none;
+    }
+
+    .bill-row,
+    .skeleton-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4px 12px;
+        padding: 12px 14px;
+    }
+
+    .bill-ref,
+    .bill-cell--chamber {
+        display: none;
+    }
+
+    .bill-cell--votes {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .bill-cell--date {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .detail-card {
+        padding: 22px 18px;
+    }
+
+    .record-table {
+        grid-template-columns: 1fr;
+    }
+
+    .record-cell:nth-child(odd),
+    .record-cell:nth-child(even) {
+        padding: 10px 0;
+    }
+
+    .record-cell:nth-last-child(-n+2) {
+        border-bottom: 1px solid var(--border);
+    }
+
+    .record-cell:last-child {
+        border-bottom: 0;
+    }
+
+    .vote-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vote-cell:nth-child(2) {
+        border-right: 0;
+    }
+
+    .vote-cell:nth-child(1),
+    .vote-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border);
+    }
+}
