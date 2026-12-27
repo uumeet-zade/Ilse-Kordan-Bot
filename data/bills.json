@@ -1,5 +1,24 @@
 [
     {
+        "id": 796,
+        "title": "Meteorite Recovery and Scientific Research Act The Ministry of Science and Education shall establish an independent panel of geologists, astronomers, and museum conservators to oversee the recovery, classification, and preservation of material resulting from the recent meteor airburst. The panel shall determine the appropriate distribution of recovered specimens among accredited research institutions, universities, and public museums across Caprica, taking into consideration their scientific expertise, conservation facilities, and capacity for public exhibition.",
+        "date": "2026-12-27",
+        "proposer": "lubangiv (ID: 1363223655596691789)",
+        "doc_link": null,
+        "main_goal": "Establish an independent expert panel under the Ministry of Science and Education to oversee the recovery, classification, preservation, and equitable distribution of meteorite material among research institutions, universities, and public museums across Caprica.",
+        "votes_yay": null,
+        "votes_nay": null,
+        "votes_abstain": null,
+        "votes_absent": null,
+        "chamber": "Senate",
+        "senate_yay": null,
+        "senate_nay": null,
+        "senate_abstain": null,
+        "senate_absent": null,
+        "category": "Misc.",
+        "status": null
+    },
+    {
         "id": 795,
         "title": "Meteorite Recovery and Scientific Research Act",
         "date": "2026-12-27",
