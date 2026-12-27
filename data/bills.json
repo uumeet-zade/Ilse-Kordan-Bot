@@ -1,5 +1,24 @@
 [
     {
+        "id": 795,
+        "title": "Meteorite Recovery and Scientific Research Act",
+        "date": "2026-12-27",
+        "proposer": "lubangiv (ID: 1363223655596691789)",
+        "doc_link": null,
+        "main_goal": "To establish a framework for the recovery, ownership, and scientific study of meteorites that land within Caprica, likely defining who may collect them and how research is conducted.",
+        "votes_yay": null,
+        "votes_nay": null,
+        "votes_abstain": null,
+        "votes_absent": null,
+        "chamber": "House",
+        "senate_yay": null,
+        "senate_nay": null,
+        "senate_abstain": null,
+        "senate_absent": null,
+        "category": "Misc.",
+        "status": null
+    },
+    {
         "id": 794,
         "title": "Call an in/out referendum on Caprica\u2019s membership of the Columbian Union.",
         "date": "2026-12-23",
